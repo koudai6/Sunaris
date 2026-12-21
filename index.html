@@ -220,6 +220,14 @@ h3{font-size:13px;color:var(--mu);font-weight:400;margin:22px 0 2px}
 #qbar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#qbar button{font-size:17px;color:var(--mu)}
 #bn{position:fixed;z-index:80;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top));display:flex;gap:10px;align-items:center;padding:11px 13px;border-radius:18px;background:var(--bg);border:1px solid var(--ln);box-shadow:0 10px 30px rgba(0,0,0,.18);text-align:left}
 #bn div:last-child{min-width:0;flex:1}#bn b{display:block;font-size:14px}#bn span{display:block;font-size:13px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tip{align-self:center;margin:10px auto;padding:6px 14px;border-radius:20px;background:var(--bg);color:var(--fg);border:1px solid var(--ln);font-size:12px;letter-spacing:.08em;display:block;width:max-content;max-width:90%}
+#mailB{padding-top:4px}.lt{display:flex;gap:13px;width:100%;text-align:left;padding:15px 2px;border-bottom:1px solid var(--ln);align-items:center}
+.lt .av{width:42px;height:42px;outline:1px solid var(--mu);outline-offset:3px;margin-left:3px;filter:grayscale(1)}.lt>div:nth-child(2){flex:1;min-width:0}.lt b{display:block;font-size:14px;font-weight:600}
+.lt p{margin:4px 0 0;font-size:13px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lt small{font-size:11px;color:var(--mu);text-align:right}.lt small i{display:block;width:7px;height:7px;border-radius:50%;background:var(--fg);margin:7px 0 0 auto}
+.paper{border:1px solid var(--ln);border-radius:4px;padding:22px 20px;font-size:15px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+.paper h4{margin:0 0 10px;font-size:15px}.paper footer{text-align:right;color:var(--mu);font-size:12px;margin-top:16px}
+.paper.old{background:var(--bt);border-color:transparent;font-size:13px;color:var(--mu)}
+.pn #lw{height:42vh;line-height:2;border-radius:4px}
 </style><style id=uc></style></head><body>
 <div id=sp><svg viewBox="0 0 120 120"><rect x="18" y="18" width="84" height="84" rx="24"/><path d="M42 62h36M60 44v32"/></svg><b>字卡</b></div>
 <div id=home></div>
@@ -228,6 +236,7 @@ h3{font-size:13px;color:var(--mu);font-weight:400;margin:22px 0 2px}
 <div class=bar><button id=pl><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><textarea id=ta rows=1></textarea><button id=send><svg viewBox="0 0 24 24"><path d="M4 12l16-7-6 16-3-7z"/></svg></button></div><div class=pp id=pp></div></div>
 <div class=pg id=cardP><div class=hd><button data-bk><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>字卡库</h1><button id=cAdd><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id=cMul><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></button><button id=cMore><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r=".8"/><circle cx="12" cy="12" r=".8"/><circle cx="19" cy="12" r=".8"/></svg></button></div>
 <input class=s id=cq><div class=chips id=cch></div><div class=bd id=cardB></div><div class=btns id=cF style="padding:0 16px calc(10px + env(safe-area-inset-bottom))"></div></div>
+<div class=pg id=mailP><div class=hd><button data-bk><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>传信</h1><button id=lNew><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div><div class=bd><div class=seg id=mseg><i></i><button data-t=0 class=on>收信</button><button data-t=1>寄出</button></div><div id=mailB></div></div></div>
 <div class=pg id=momP><div class=hd><button data-bk><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>朋友圈</h1><button id=mAdd><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div><div class=bd id=momB></div></div>
 <div class=pg id=csP><div class=hd><button data-bk><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>聊天设置</h1><span style="width:38px"></span></div><div class=bd id=csB></div></div>
 <div class=pg id=setP><div class=hd><button data-bk><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>设置</h1><span style="width:38px"></span></div><div class=bd id=setB></div></div>
@@ -236,7 +245,7 @@ h3{font-size:13px;color:var(--mu);font-weight:400;margin:22px 0 2px}
 const $=s=>document.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const rnd=(a,b)=>a+Math.random()*Math.max(0,b-a),wait=ms=>new Promise(r=>setTimeout(r,ms)),pick=a=>a[Math.random()*a.length|0];
-const C0={theme:'auto',fs:15,font:'',css:'',bcss:'',bg:'',sn:1,sa:1,st:1,sr:1,rt:'已读',typ:'对方正在输入…',hn:'她',momMin:2,momMax:8,pdmin:3,pdmax:15,momCmin:1,momCmax:5,momCp:60,statusOn:1,statusHours:6,statusProb:100,since:'',ha:'',mn:'我',ma:'',dmin:2,dmax:8,amin:0,amax:0,nr:0,nrp:30,quoteP:20,stkP:20,multi:0,sep:'，|。|…|~',notify:0,snd:1,sndrnd:0,sounds:[],group:0,locMin:20,locMax:120,locP:70,keep:0};
+const C0={theme:'auto',fs:15,font:'',css:'',bcss:'',bg:'',sn:1,sa:1,st:1,sr:1,rt:'已读',typ:'对方正在输入…',hn:'她',momMin:2,momMax:8,pdmin:3,pdmax:15,momCmin:1,momCmax:5,momCp:60,statusOn:1,statusHours:6,statusProb:100,since:'',ha:'',mn:'我',ma:'',dmin:2,dmax:8,amin:0,amax:0,nr:0,nrp:30,quoteP:20,stkP:20,multi:0,sep:'，|。|…|~',notify:0,snd:1,sndrnd:0,sounds:[],group:0,locMin:20,locMax:120,locP:70,keep:0,lMin:6,lMax:24,lP:50,lnMin:1,lnMax:1,lrP:80,ldMin:1,ldMax:30,lcMin:4,lcMax:10};
 let D={cards:['嗯','好呀','在干嘛','等一下','我想你了'].map((t,i)=>({id:i+1,t,g:'默认',h:0})),gs:['默认'],moms:[],sticks:[],mnext:0,gh:{},msgs:[],mem:[],cfg:{},next:0,id:100};
 const db=new Promise(r=>{const q=indexedDB.open('zk',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)});
 let tm;const save=()=>{clearTimeout(tm);tm=setTimeout(async()=>{const d=await db;d&&d.transaction('k','readwrite').objectStore('k').put(JSON.stringify(D),'d')},200)};
@@ -250,7 +259,7 @@ const sh=(h,f)=>{const o=E('div','ov');o.innerHTML='<div class=pn>'+h+'</div>';o
 function ap(){const c=D.cfg,h=document.documentElement;h.className=c.theme=='auto'?'':c.theme;h.style.setProperty('--fs',c.fs+'px');const u=/^https?:/.test(c.font);$('#uf').textContent=u?`@font-face{font-family:UF;src:url(${c.font})}`:'';
 h.style.setProperty('--ff',(c.font?(u?'UF,':'"'+c.font+'",'):'')+'"Songti SC","STSong",SimSun,serif');$('#uc').textContent='.m{'+c.bcss+'}'+c.css;$('#chat').style.backgroundImage=c.bg?`url(${c.bg})`:'';$('#ta').placeholder='';}
 /* 页面 */
-const ICO={loc:'<path d="M12 21s-6-5.2-6-10a6 6 0 1112 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>',mom:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6"/><path d="M12 4v5.4M18.9 8l-4.7 2.7M18.9 16l-4.7-2.7M12 20v-5.4M5.1 16l4.7-2.7M5.1 8l4.7 2.7"/>',theme:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/>',chat:'<path d="M5 5h14v10h-7l-4 4v-4H5z"/>',cards:'<rect x="5" y="4" width="11" height="15" rx="2"/><path d="M19 8v11H8"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>'};
+const ICO={mail:'<rect x="4" y="6" width="16" height="12" rx="2"/><path d="M4.5 7.5L12 13l7.5-5.5"/>',loc:'<path d="M12 21s-6-5.2-6-10a6 6 0 1112 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>',mom:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6"/><path d="M12 4v5.4M18.9 8l-4.7 2.7M18.9 16l-4.7-2.7M12 20v-5.4M5.1 16l4.7-2.7M5.1 8l4.7 2.7"/>',theme:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/>',chat:'<path d="M5 5h14v10h-7l-4 4v-4H5z"/>',cards:'<rect x="5" y="4" width="11" height="15" rx="2"/><path d="M19 8v11H8"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>'};
 const CK=E('div','clk');$('#home').append(CK);
 function clk(){const d=new Date(),z=n=>String(n).padStart(2,0);CK.innerHTML=`<div class=t>${z(d.getHours())}:${z(d.getMinutes())}</div><div class=dt>${d.getMonth()+1}月${d.getDate()}日　周${'日一二三四五六'[d.getDay()]}</div>`}
 clk();setInterval(clk,15000);
@@ -258,8 +267,8 @@ const W=E('div','wg');$('#home').append(W);
 function wg(){const c=D.cfg,n=c.since?Math.floor((new Date(new Date().toDateString())-new Date(c.since+'T00:00:00'))/864e5)+1:0,p=(a,b)=>`<div class=p><div class=a>${avh({n:b,a})}</div><div class=nm>${esc(b)}</div></div>`;W.innerHTML=p(c.ma,c.mn)+`<div class=d><div><b>${Math.max(n,0)}</b><span>天</span></div></div>`+p(c.ha,c.hn)}
 W.onclick=()=>sh('<div id=wm></div>',()=>{const L=[['mn','我的名称','txt'],['ma','我的头像','img'],['hn','对方名称','txt'],['ha','对方头像','img'],['since','在一起日期','date']],f=()=>{const B=$('#wm');B.innerHTML='';L.forEach(([k,l,t])=>B.append(mk(k,l,t,0,f)))};f()});
 document.addEventListener('visibilitychange',()=>{wg();clk();statusTick();momTick();locTick()});
-[['chat','聊天'],['cards','字卡库'],['mom','朋友圈'],['loc','位置'],['set','设置'],['theme','外观']].forEach(([k,n])=>{const a=E('button','ic',`<i><svg viewBox="0 0 24 24">${ICO[k]}</svg></i>${n}`);a.onclick=()=>k=='theme'?set('theme',{auto:'light',light:'dark',dark:'auto'}[D.cfg.theme]):op({chat:'chatP',cards:'cardP',set:'setP',mom:'momP',loc:'locP'}[k]);$('#home').append(a)});
-function op(id){$('#'+id).classList.add('on');if(id=='chatP'){statusTick();rh();rc()}if(id=='cardP')rcd();if(id=='setP')rs();if(id=='csP')csr();if(id=='momP')rm();if(id=='locP')locR()}
+[['chat','聊天'],['cards','字卡库'],['mom','朋友圈'],['mail','传信'],['loc','位置'],['set','设置'],['theme','外观']].forEach(([k,n])=>{const a=E('button','ic',`<i><svg viewBox="0 0 24 24">${ICO[k]}</svg></i>${n}`);a.onclick=()=>k=='theme'?set('theme',{auto:'light',light:'dark',dark:'auto'}[D.cfg.theme]):op({chat:'chatP',cards:'cardP',set:'setP',mom:'momP',loc:'locP',mail:'mailP'}[k]);$('#home').append(a)});
+function op(id){$('#'+id).classList.add('on');if(id=='chatP'){statusTick();rh();rc()}if(id=='cardP')rcd();if(id=='setP')rs();if(id=='csP')csr();if(id=='momP')rm();if(id=='mailP')rl();if(id=='locP')locR()}
 document.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>b.closest('.pg').classList.remove('on'));
 /* 聊天 */
 const nm=m=>m.me?{n:D.cfg.mn,a:D.cfg.ma}:(D.cfg.group&&D.mem[m.w])||{n:D.cfg.hn,a:D.cfg.ha};
@@ -275,7 +284,7 @@ $('#who').onclick=e=>{if(e.target.closest('em'))statusTick(1)};
 function rh(){const c=D.cfg;$('#who').innerHTML=(c.sn?`<b>${esc(c.group?'群聊':c.hn)}</b>`:'')+(c.statusOn&&D.st?`<em>${esc(D.st.text)}</em>`:'')}
 const pl=m=>{const p=m.poll,n=p.qs.length,dn=p.qs.every(q=>q.a);return (p.title?`<div class=ptt>${esc(p.title)}</div>`:'')+p.qs.map((q,k)=>{const mu=q.mu!=null?q.mu:p.mu;return `<div class="pq${mu?' mu':''}"><div class=pt><span>${n>1?'Q'+(k+1)+' · ':''}${mu?'多选':'单选'}</span></div><b>${esc(q.q)}</b>${q.o.map((t,j)=>{const on=!!q.a&&q.a.includes(j);return `<div class="po${on?' on':''}${q.a&&!on?' off':''}"><s></s><span>${esc(t)}</span></div>`}).join('')}</div>`}).join('')+`<div class="pf${dn?' ok':''}">${dn?'对方已做出选择':'<i></i><i></i><i></i>等待对方选择'}</div>`};
 function rc(){const c=D.cfg,ch=$('#chat'),b=ch.scrollTop+ch.clientHeight>=ch.scrollHeight-60;
-ch.innerHTML=D.msgs.map((m,i)=>{const o=nm(m),p=D.msgs[i-1],f=!p||p.me!=m.me||(!m.me&&p.w!=m.w),d=new Date(m.ts),z=n=>String(n).padStart(2,0);
+ch.innerHTML=D.msgs.map((m,i)=>{if(m.mail)return `<button class=tip data-mail=${m.mail}>${esc(m.t)} · 点开看</button>`;const o=nm(m),p=D.msgs[i-1],f=!p||p.mail||p.me!=m.me||(!m.me&&p.w!=m.w),d=new Date(m.ts),z=n=>String(n).padStart(2,0);
 const av=m.me?(c.ma?`<div class="av${f?'':' ph'}">${avh(o)}</div>`:''):(c.sa?`<div class="av${f?'':' ph'}">${avh(o)}</div>`:'');
 return `<div class="r ${m.me?'me':'th'}${f?' f':''}" data-i=${i}>${av}<div class=col>${c.group&&c.sn&&!m.me&&f?`<div class=n>${esc(o.n)}</div>`:''}<div class=ln><div class="m${m.stk?' im sk':m.img?' im':m.poll?(m.poll.mu?' cd2 mu':' cd2'):f?(m.me?' tr':' tl'):''}">${m.q?`<div class=q>${esc(m.q)}</div>`:''}${m.poll?pl(m):m.stk?`<img src="${m.stk}">`:m.img?`<img src="${m.img}">`:esc(m.t)}</div><div class=mt>${m.me&&m.read&&c.sr?`<span>${esc(c.rt)}</span>`:''}${c.st?`<span class=tt>${z(d.getHours())}:${z(d.getMinutes())}</span>`:''}</div></div></div></div>`}).join('');
 if(b)ch.scrollTop=ch.scrollHeight}
@@ -369,7 +378,7 @@ B.innerHTML=D.moms.slice().reverse().map(p=>{const o=nm0(p.me);return `<div clas
 $('#momB').onclick=e=>{const b=e.target.closest('[data-a]'),r=e.target.closest('.mp');if(!b||!r)return;const p=D.moms.find(x=>x.id==r.dataset.p);
 if(b.dataset.a=='d'){if(confirm('删除这条动态？')){D.moms=D.moms.filter(x=>x!=p);save();rm()}}
 else sh('<textarea id=k1 style="height:90px"></textarea><div class=btns><button class="btn k" id=k2>发送</button></div>',(o,x)=>{$('#k2').onclick=()=>{const t=$('#k1').value.trim();if(!t)return;p.cm.push({me:1,t,ts:Date.now()});save();rm();x();herReply(p,0)}})};
-async function herReply(p,first){const c=D.cfg,pl=cpool();if(!pl.length)return;await wait(rnd(c.dmin,c.dmax)*1000);const t=pick(pl).t;p.cm.push({me:0,t,ts:Date.now(),to:first?'':c.mn});save();if($('#momP').classList.contains('on'))rm();notif('朋友圈：'+t,'momP')}
+async function herReply(p,first){const c=D.cfg,pl=cpool();if(!pl.length)return;await wait(rnd(c.dmin,c.dmax)*1000);const t=mj();p.cm.push({me:0,t,ts:Date.now(),to:first?'':c.mn});save();if($('#momP').classList.contains('on'))rm();notif('朋友圈：'+t,'momP')}
 $('#mAdd').onclick=()=>{const im=[],st=[];sh('<textarea id=q1 style="height:110px"></textarea><div id=q2 class=mi2></div><div class=btns><button class=btn id=q3>图片</button><button class=btn id=q4>表情包</button><button class="btn k" id=q5>发布</button></div>',(o,x)=>{const pv=()=>$('#q2').innerHTML=[...im,...st].map(u=>`<img src="${u}">`).join('');
 $('#q3').onclick=()=>pickF('image/*',1,async fs=>{for(const f of fs)im.push(await rd(f,900));pv()});
 $('#q4').onclick=()=>stk(u=>{st.push(u);pv()});
@@ -382,10 +391,31 @@ function stk(cb){sh('<div class=sg id=sg></div><div class=btns><button class=btn
 $('#sg').onclick=e=>{const i=e.target.dataset.i;if(i!=null){cb(D.sticks[i]);x()}};
 $('#s1').onclick=()=>pickF('image/*',1,async fs=>{for(const g of fs)D.sticks.push(await rd(g,240));save();f()});
 $('#s2').onclick=()=>{if(confirm('清空表情包？')){D.sticks=[];save();f()}}})}
-const mj=()=>{const c=D.cfg,pl=cpool(),a=Math.max(1,+c.momCmin||1),b=Math.max(a,+c.momCmax||a),n=Math.random()*100<(+c.momCp||0)?a+Math.floor(Math.random()*(b-a+1)):1,sp=c.sep.split('|').concat('\n');let r='';for(let i=0;i<n;i++)r+=(i?pick(sp):'')+pick(pl).t;return r};
+const join=n=>{const pl=cpool(),sp=D.cfg.sep.split('|').filter(Boolean);let r='';for(let i=0;i<n;i++){const t=pick(pl).t.replace(/\s*\n\s*/g,'');if(r&&!/[，。！？、…~,.!?；;：:]$/.test(r))r+=sp.length?pick(sp):'，';r+=t}return r};
+const mj=()=>{const c=D.cfg,pl=cpool(),a=Math.max(1,+c.momCmin||1),b=Math.max(a,+c.momCmax||a),n=Math.random()*100<(+c.momCp||0)?a+Math.floor(Math.random()*(b-a+1)):1;return join(n)};
 function herPost(){const pl=cpool(),c=D.cfg;if(!pl.length)return;const p={id:D.id++,me:0,t:mj(),imgs:[],sts:D.sticks.length&&Math.random()<.3?[pick(D.sticks)]:[],ts:Date.now(),cm:[]};D.moms.push(p);save();if($('#momP').classList.contains('on'))rm();notif('发了一条动态','momP')}
 function momTick(){const c=D.cfg,now=Date.now();if(!(c.momMax>0)){D.mnext=0;return}const nx=()=>now+rnd(c.momMin,c.momMax)*36e5;if(!D.mnext){D.mnext=nx();save()}else if(now>=D.mnext){herPost();D.mnext=nx();save()}}
 setInterval(momTick,30000);
+/* 传信 */
+let mt=0;
+const mfix=()=>{D.mail=D.mail||[];D.lq=D.lq||[]};
+const ldate=t=>{const d=new Date(t);return `${d.getMonth()+1}月${d.getDate()}日`};
+function rl(){mfix();const L=D.mail.filter(x=>!!x.me==!!mt).reverse();$('#mailB').innerHTML=L.length?L.map(x=>{const o=nm0(x.me);return `<button class=lt data-l=${x.id}><div class=av>${avh(o)}</div><div><b>${x.re?'回信':'来信'} · ${esc(o.n)}</b><p>${esc(x.t)}</p></div><small>${ldate(x.ts)}${!x.me&&!x.read?'<i></i>':''}</small></button>`}).join(''):`<div class=lnil>${mt?'还没有寄出的信，点右上角写一封':'还没有收到信'}</div>`}
+const paper=(x,old)=>`<div class="paper${old?' old':''}"><h4>致 ${esc(nm0(!x.me).n)}</h4>${esc(x.t)}<footer>${esc(nm0(x.me).n)}<br>${ldate(x.ts)}</footer></div>`;
+function lopen(id){mfix();const x=D.mail.find(v=>v.id==id);if(!x){alert('这封信已经删除了');return}x.read=1;save();rl();const p=x.re&&D.mail.find(v=>v.id==x.re);
+sh(paper(x)+(p?paper(p,1):'')+`<div class=btns><button class=btn id=ld>删除</button>${x.me?'':'<button class="btn k" id=lr>回信</button>'}</div>`,(o,c)=>{$('#ld').onclick=()=>{if(!confirm('删除这封信？'))return;D.mail=D.mail.filter(v=>v!=x);D.lq=D.lq.filter(q=>q.id!=x.id);save();rl();c()};if(!x.me)$('#lr').onclick=()=>{c();lwrite(x.id)}})}
+function lwrite(re){sh(`<div class=ph><b>${re?'回信':'写信'}</b><small>致 ${esc(D.cfg.hn)}</small></div><textarea id=lw placeholder="见字如面"></textarea><button class="btn k pgo" id=ls>寄出</button>`,(o,c)=>{$('#ls').onclick=()=>{const t=$('#lw').value.trim();if(!t)return;mfix();const cf=D.cfg,id=D.id++;D.mail.push({id,me:1,t,re,ts:Date.now()});
+if(Math.random()*100<cf.lrP)D.lq.push({id,at:Date.now()+rnd(Math.min(cf.ldMin,cf.ldMax),cf.ldMax)*6e4});save();rl();c()}})}
+function herLetter(re){const c=D.cfg,pl=cpool();if(!pl.length)return 0;const a=Math.max(1,c.lcMin),n=Math.floor(rnd(a,Math.max(a,c.lcMax)+1));let t=join(n);if(!/[。！？…~.!?]$/.test(t))t=t.replace(/[，、,；;：:]$/,'')+'。';
+const id=D.id++,tip=c.hn+(re?'给你回信了':'给你写信了');D.mail.push({id,me:0,t,re,ts:Date.now()});D.msgs.push({mail:id,t:tip,ts:Date.now()});save();rc();play();notif(tip,'mailP');if($('#mailP').classList.contains('on'))rl();return 1}
+function mailTick(){mfix();const c=D.cfg,now=Date.now();D.lq.filter(q=>q.at<=now).forEach(q=>{if(herLetter(q.id))D.lq=D.lq.filter(v=>v!=q)});
+if(!(c.lMax>0)){D.lnext=0;return}const nx=()=>now+rnd(Math.min(c.lMin,c.lMax),c.lMax)*36e5;
+if(!D.lnext){D.lnext=nx();save()}else if(now>=D.lnext){if(Math.random()*100<c.lP){const a=Math.max(1,c.lnMin),n=Math.floor(rnd(a,Math.max(a,c.lnMax)+1));for(let i=0;i<Math.min(n,10);i++)herLetter()}D.lnext=nx();save()}}
+setInterval(mailTick,5000);
+$('#lNew').onclick=()=>lwrite();
+$('#mailB').onclick=e=>{const b=e.target.closest('[data-l]');if(b)lopen(b.dataset.l)};
+$('#mseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;mt=+b.dataset.t;$('#mseg').classList.toggle('m',!!mt);$('#mseg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));rl()};
+$('#chat').addEventListener('click',e=>{const b=e.target.closest('[data-mail]');if(b){op('mailP');lopen(b.dataset.mail)}});
 /* 字卡库 */
 const cs={g:'全部',q:'',s:0,m:0,sel:new Set()};
 const vis=()=>{let L=D.cards.filter(x=>(cs.g=='全部'||x.g==cs.g)&&(!cs.q||x.t.includes(cs.q)));if(cs.s==1)L=L.slice().reverse();if(cs.s==2)L=L.slice().sort((a,b)=>a.t.length-b.t.length);return L};
@@ -419,6 +449,7 @@ save();rcd()};
 const SC=[['外观'],['theme','主题','sel',[['auto','跟随系统'],['light','日间'],['dark','夜间']]],['fs','字体大小','num'],['font','系统字体（名称或url）','txt'],['css','自定义CSS','area'],['bcss','气泡CSS','area'],['bg','聊天背景','img'],
 ['sn','显示名称','sw'],['sa','显示头像','sw'],['st','显示时间戳','sw'],['sr','显示已读','sw'],['rt','已读文字','txt'],['typ','输入中文案','txt'],['hn','对方名称','txt'],['ha','对方头像','img'],['mn','我的名称','txt'],['ma','我的头像','img'],['since','在一起日期','date'],
 ['回复'],['dmin','最短延迟（秒）','num'],['dmax','最长延迟（秒）','num'],['amin','主动消息最短（分）','num'],['amax','主动消息最长（分，0关闭）','num'],['nr','已读不回','sw'],['nrp','不回概率 %','num'],['quoteP','引用回复概率 %','num'],['stkP','发表情包概率 %','num'],['multi','连句','sw'],['sep','连句分隔符（| 隔开）','txt'],['keep','后台保活（静音音频）','sw'],['notify','信息弹窗','sw'],['test','测试发一条信息','test'],['pdmin','抉择最短回复（秒）','num'],['pdmax','抉择最长回复（秒）','num'],['momMin','动态最短间隔（小时）','num'],['momMax','动态最长间隔（小时，0关闭）','num'],['momCmin','动态最少拼几张字卡','num'],['momCmax','动态最多拼几张字卡','num'],['momCp','动态拼接概率 %','num'],['statusOn','对方状态字卡','sw'],['statusHours','状态更换间隔（小时）','num'],['statusProb','到点换状态概率 %','num'],
+['传信'],['lMin','主动写信最短间隔（小时）','num'],['lMax','最长间隔（小时，0关闭）','num'],['lP','写信概率 %','num'],['lnMin','每次最少几封','num'],['lnMax','每次最多几封','num'],['lrP','回信概率 %','num'],['ldMin','回信最短等待（分钟）','num'],['ldMax','回信最长等待（分钟）','num'],['lcMin','每封最少几张字卡','num'],['lcMax','每封最多几张字卡','num'],
 ['音效与群聊'],['snd','发送音效','sw'],['sndrnd','随机播放音效列表','sw'],['sounds','自定义音效','files'],['group','群聊','sw']];
 function mk(k,l,t,o,rf){const c=D.cfg,r=E('div','row','<span>'+l+'</span>');let i;
 if(t=='sw'){i=E('input','sw');i.type='checkbox';i.checked=!!c[k];i.onchange=()=>set(k,i.checked?1:0)}
@@ -442,7 +473,7 @@ async function testMsg(b){const c=D.cfg;if(!c.notify||!c.keep){alert('先打开�
 keep();if(!window.Notification){alert('这里不支持系统通知，只能看到页面内弹窗。iPhone 请从主屏幕图标打开')}else{if(Notification.permission=='default')await Notification.requestPermission();if(Notification.permission!='granted')alert('通知权限没开，锁屏后收不到，只能看到页面内弹窗')}
 b.disabled=true;const end=Date.now()+10000,iv=setInterval(()=>{const left=Math.ceil((end-Date.now())/1000);if(left>0){b.textContent=left+' 秒后发送';return}clearInterval(iv);b.disabled=false;b.textContent='10 秒后发送';
 const t=(cpool().length?pick(cpool()).t:'测试消息');D.msgs.push({me:0,t,ts:Date.now()});save();rc();play();notif(t)},500)}
-async function set(k,v){D.cfg[k]=v;if(k=='keep')keep();if(k=='notify'&&v&&window.Notification&&Notification.permission=='default')await Notification.requestPermission();if(k=='amax'||k=='amin')sched();save();ap();rh();rc();wg()}
+async function set(k,v){D.cfg[k]=v;if(k=='keep')keep();if(k=='notify'&&v&&window.Notification&&Notification.permission=='default')await Notification.requestPermission();if(k=='amax'||k=='amin')sched();if(k=='lMin'||k=='lMax')D.lnext=0;save();ap();rh();rc();wg()}
 /* 位置 */
 const lpl=id=>D.loc.ps.find(p=>p.id==id),lz=v=>String(v).padStart(2,0);
 const lfmt=ts=>{const d=new Date(ts),n=new Date(),t=lz(d.getHours())+':'+lz(d.getMinutes()),dd=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return dd<=0?t:dd==1?'昨天 '+t:(d.getMonth()+1)+'/'+d.getDate()+' '+t};
@@ -484,6 +515,6 @@ function locSt(){sh(`<div class=ph><b>移动设置</b><small>每次停留的时�
 $('#lAd').onclick=locAdd;$('#lMg').onclick=locMg;$('#lSt').onclick=locSt;$('#lRf').onclick=()=>{locTick(1)};
 setInterval(()=>{locTick();if($('#locP').classList.contains('on'))locR()},30000);
 /* 启动 */
-(async()=>{try{const s=await load();if(s)D=Object.assign(D,JSON.parse(s))}catch(e){}fix();if(!D.cfg.since){D.cfg.since=new Date().toLocaleDateString('sv');save()}ap();rh();wg();statusTick();momTick();locTick();if(D.cfg.amax>0&&!D.next)sched();
+(async()=>{try{const s=await load();if(s)D=Object.assign(D,JSON.parse(s))}catch(e){}fix();if(!D.cfg.since){D.cfg.since=new Date().toLocaleDateString('sv');save()}ap();rh();wg();statusTick();momTick();locTick();mailTick();if(D.cfg.amax>0&&!D.next)sched();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});setTimeout(()=>$('#sp').classList.add('go'),2900)})();
 </script></body></html>
