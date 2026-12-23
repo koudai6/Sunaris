@@ -243,10 +243,28 @@ h3{font-size:13px;color:var(--mu);font-weight:400;margin:22px 0 2px}
 .paper.old{background:var(--bt);border-color:transparent;font-size:13px;color:var(--mu)}
 .pn #lw{height:42vh;line-height:2;border-radius:4px}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%}input,textarea,select{font-size:16px!important}
+.sysl{text-align:center;font-size:12px;color:var(--mu);margin:12px 24px;letter-spacing:.08em}.sysl.pt{letter-spacing:.1em}.pn .btns .btn{white-space:nowrap;flex:none}
+.pchips{display:flex;flex-wrap:wrap;gap:8px;min-height:40px}.pchips span{display:inline-flex;align-items:center;border:1px solid var(--ln);border-radius:16px;font-size:13px;overflow:hidden}.pchips b{padding:8px 4px 8px 14px;font-weight:400}.pchips i{padding:8px 11px 8px 5px;color:var(--mu);font-style:normal}
+#call{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;align-items:center;color:#fff;background:#111;padding:calc(10px + env(safe-area-inset-top)) 22px calc(26px + env(safe-area-inset-bottom));overflow:hidden}
+#call .cbg{position:absolute;inset:-30px;background:var(--cb,none) center/cover,linear-gradient(160deg,#47474a,#0c0c0d);filter:blur(26px) brightness(.5);z-index:0}
+#call>*{position:relative;z-index:1}#call .cbg{position:absolute}
+#call svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ctop{width:100%;display:flex;justify-content:space-between}.ctop button{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:grid;place-items:center;color:#fff}
+.cmid{flex:1;display:flex;flex-direction:column;align-items:center;width:100%;padding-top:7vh;min-height:0}
+.cav{width:96px;height:96px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:34px;background:rgba(255,255,255,.14);outline:1px solid rgba(255,255,255,.5);outline-offset:6px;flex:none}.cav img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.cmid h2{margin:28px 0 6px;font-size:22px;font-weight:500;letter-spacing:.12em}.cmid p{margin:0;font-size:13px;color:rgba(255,255,255,.65);letter-spacing:.2em;font-variant-numeric:tabular-nums}
+.cl{margin-top:26px;width:100%;text-align:center;font-size:16px;line-height:1.8;display:flex;flex-direction:column;gap:8px;overflow:hidden;overflow-wrap:anywhere}
+.cbt{width:100%;display:flex;flex-direction:column;gap:14px}.cme{text-align:right;font-size:13px;color:rgba(255,255,255,.55);line-height:1.7;overflow-wrap:anywhere}
+.cin{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:24px;padding:4px 4px 4px 16px}.cin input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;height:38px}.cin input::placeholder{color:rgba(255,255,255,.45)}.cin button{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.9);color:#111;display:grid;place-items:center}
+.cbs{display:flex;justify-content:center;gap:64px;padding-top:6px}.cb2{width:66px;height:66px;border-radius:50%;display:grid;place-items:center}.cb2.w{background:#fff;color:#111}.cb2.g{background:rgba(255,255,255,.16);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}#call .cb2 svg{width:26px;height:26px}.cb2[data-c=end] svg,.cb2[data-c=no] svg{transform:rotate(135deg)}
+#cpill{position:fixed;z-index:65;left:12px;top:calc(8px + env(safe-area-inset-top));display:none;align-items:center;gap:8px;padding:5px 14px 5px 5px;border-radius:24px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(0,0,0,.08);box-shadow:0 6px 20px rgba(0,0,0,.12);font-size:13px;touch-action:none;-webkit-user-select:none;user-select:none;color:#111}
+#cpill .av{width:30px;height:30px}#cpill span{font-variant-numeric:tabular-nums;color:#555}
+html.dark #cpill{background:rgba(0,0,0,.6);color:#fff;border-color:rgba(255,255,255,.14)}html.dark #cpill span{color:#bbb}
+@media(prefers-color-scheme:dark){html:not(.light) #cpill{background:rgba(0,0,0,.6);color:#fff;border-color:rgba(255,255,255,.14)}html:not(.light) #cpill span{color:#bbb}}
 </style><style id=uc></style></head><body>
 <div id=sp><svg viewBox="0 0 240 240"><circle class=rg cx=120 cy=120 r=112 /><circle class=rg cx=120 cy=120 r=88 /><circle class=rg cx=120 cy=120 r=64 /><line class=rf x1=196 y1=14 x2=196 y2=226 /><defs><clipPath id=spc><circle cx=144 cy=120 r=28 /></clipPath></defs><circle class="c tg" cx=96 cy=120 r=28 /><circle class="c g3 tv" cx=144 cy=120 r=28 /><circle class="c g2 tv" cx=144 cy=120 r=28 /><circle class="c g1 tv" cx=144 cy=120 r=28 /><circle class="c tv" cx=144 cy=120 r=28 /><circle class=lens cx=96 cy=120 r=28 fill=currentColor clip-path="url(#spc)" /></svg><b>字卡</b><small id=spd></small></div>
 <div id=home></div>
-<div class=pg id=chatP><div class=hd><button data-bk><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class=who id=who></div><button id=mn><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r=".8"/><circle cx="12" cy="12" r=".8"/><circle cx="19" cy="12" r=".8"/></svg></button></div>
+<div class=pg id=chatP><div class=hd><button data-bk><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class=who id=who></div><button id=cph><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></button><button id=mn><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r=".8"/><circle cx="12" cy="12" r=".8"/><circle cx="19" cy="12" r=".8"/></svg></button></div>
 <div id=chat></div><div id=ty></div><div id=qbar><span></span><button>×</button></div>
 <div class=bar><button id=pl><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><textarea id=ta rows=1></textarea><button id=send><svg viewBox="0 0 24 24"><path d="M4 12l16-7-6 16-3-7z"/></svg></button></div><div class=pp id=pp></div></div>
 <div class=pg id=cardP><div class=hd><button data-bk><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>字卡库</h1><button id=cAdd><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id=cMul><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></button><button id=cMore><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r=".8"/><circle cx="12" cy="12" r=".8"/><circle cx="19" cy="12" r=".8"/></svg></button></div>
@@ -260,7 +278,7 @@ html{touch-action:manipulation;-webkit-text-size-adjust:100%}input,textarea,sele
 const $=s=>document.querySelector(s),E=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const rnd=(a,b)=>a+Math.random()*Math.max(0,b-a),wait=ms=>new Promise(r=>setTimeout(r,ms)),pick=a=>a[Math.random()*a.length|0];
-const C0={theme:'auto',fs:15,font:'',css:'',bcss:'',bg:'',sn:1,sa:1,st:1,sr:1,rt:'已读',typ:'对方正在输入…',hn:'她',momMin:2,momMax:8,pdmin:3,pdmax:15,momCmin:1,momCmax:5,momCp:60,lkP:70,statusOn:1,statusHours:6,statusProb:100,since:'',ha:'',mn:'我',ma:'',dmin:2,dmax:8,amin:0,amax:0,nr:0,nrp:30,quoteP:20,stkP:20,multi:0,sep:'，|。|…|~',notify:0,snd:1,sndrnd:0,sounds:[],group:0,locMin:20,locMax:120,locP:70,keep:0,lMin:6,lMax:24,lP:50,lnMin:1,lnMax:1,lrP:80,ldMin:1,ldMax:30,lcMin:4,lcMax:10};
+const C0={theme:'auto',fs:15,font:'',css:'',bcss:'',bg:'',sn:1,sa:1,st:1,sr:1,rt:'已读',typ:'对方正在输入…',hn:'她',momMin:2,momMax:8,pdmin:3,pdmax:15,momCmin:1,momCmax:5,momCp:60,lkP:70,patP:13,patB:30,callAcc:70,callInMin:12,callInMax:48,callInP:30,cdmin:6,cdmax:18,cbg:'',statusOn:1,statusHours:6,statusProb:100,since:'',ha:'',mn:'我',ma:'',dmin:2,dmax:8,amin:0,amax:0,nr:0,nrp:30,quoteP:20,stkP:20,multi:0,sep:'，|。|…|~',notify:0,snd:1,sndrnd:0,sounds:[],group:0,locMin:20,locMax:120,locP:70,keep:0,lMin:6,lMax:24,lP:50,lnMin:1,lnMax:1,lrP:80,ldMin:1,ldMax:30,lcMin:4,lcMax:10};
 let D={cards:['嗯','好呀','在干嘛','等一下','我想你了'].map((t,i)=>({id:i+1,t,g:'默认',h:0})),gs:['默认'],moms:[],sticks:[],mnext:0,gh:{},msgs:[],mem:[],cfg:{},next:0,id:100};
 const db=new Promise(r=>{const q=indexedDB.open('zk',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)});
 let tm;const save=()=>{clearTimeout(tm);tm=setTimeout(async()=>{const d=await db;d&&d.transaction('k','readwrite').objectStore('k').put(JSON.stringify(D),'d')},200)};
@@ -299,7 +317,7 @@ $('#who').onclick=e=>{if(e.target.closest('em'))statusTick(1)};
 function rh(){const c=D.cfg;$('#who').innerHTML=(c.sn?`<b>${esc(c.group?'群聊':c.hn)}</b>`:'')+(c.statusOn&&D.st?`<em>${esc(D.st.text)}</em>`:'')}
 const pl=m=>{const p=m.poll,n=p.qs.length,dn=p.qs.every(q=>q.a);return (p.title?`<div class=ptt>${esc(p.title)}</div>`:'')+p.qs.map((q,k)=>{const mu=q.mu!=null?q.mu:p.mu;return `<div class="pq${mu?' mu':''}"><div class=pt><span>${n>1?'Q'+(k+1)+' · ':''}${mu?'多选':'单选'}</span></div><b>${esc(q.q)}</b>${q.o.map((t,j)=>{const on=!!q.a&&q.a.includes(j);return `<div class="po${on?' on':''}${q.a&&!on?' off':''}"><s></s><span>${esc(t)}</span></div>`}).join('')}</div>`}).join('')+`<div class="pf${dn?' ok':''}">${dn?'对方已做出选择':'<i></i><i></i><i></i>等待对方选择'}</div>`};
 function rc(){const c=D.cfg,ch=$('#chat'),b=ch.scrollTop+ch.clientHeight>=ch.scrollHeight-60;
-ch.innerHTML=D.msgs.map((m,i)=>{if(m.mail)return `<button class=tip data-mail=${m.mail}>${esc(m.t)} · 点开看</button>`;const o=nm(m),p=D.msgs[i-1],f=!p||p.mail||p.me!=m.me||(!m.me&&p.w!=m.w),d=new Date(m.ts),z=n=>String(n).padStart(2,0);
+ch.innerHTML=D.msgs.map((m,i)=>{if(m.sys)return `<div class="sysl${m.pat?' pt':''}">${esc(m.t)}</div>`;if(m.mail)return `<button class=tip data-mail=${m.mail}>${esc(m.t)} · 点开看</button>`;const o=nm(m),p=D.msgs[i-1],f=!p||p.mail||p.sys||p.me!=m.me||(!m.me&&p.w!=m.w),d=new Date(m.ts),z=n=>String(n).padStart(2,0);
 const av=m.me?(c.ma?`<div class="av${f?'':' ph'}">${avh(o)}</div>`:''):(c.sa?`<div class="av${f?'':' ph'}">${avh(o)}</div>`:'');
 return `<div class="r ${m.me?'me':'th'}${f?' f':''}" data-i=${i}>${av}<div class=col>${c.group&&c.sn&&!m.me&&f?`<div class=n>${esc(o.n)}</div>`:''}<div class=ln><div class="m${m.stk?' im sk':m.img?' im':m.poll?(m.poll.mu?' cd2 mu':' cd2'):f?(m.me?' tr':' tl'):''}">${m.q?`<div class=q>${esc(m.q)}</div>`:''}${m.poll?pl(m):m.stk?`<img src="${m.stk}">`:m.img?`<img src="${m.img}">`:esc(m.t)}</div><div class=mt>${m.me&&m.read&&c.sr?`<span>${esc(c.rt)}</span>`:''}${c.st?`<span class=tt>${z(d.getHours())}:${z(d.getMinutes())}</span>`:''}</div></div></div></div>`}).join('');
 if(b)ch.scrollTop=ch.scrollHeight}
@@ -347,6 +365,7 @@ const ty=on=>{const e=$('#ty');e.textContent=D.cfg.typ;e.style.display=on?'block
 let busy=0;
 async function rep(auto){if(busy)return;busy=1;const c=D.cfg;D.msgs.forEach(m=>m.me&&(m.read=1));rc();save();
 if(!auto&&c.nr&&Math.random()*100<c.nrp){busy=0;return}
+if(Math.random()*100<c.patP){await wait(rnd(.8,2)*1000);herPat()}
 const pool=D.cards.filter(x=>!x.h&&!D.gh[x.g]&&!isS(x));if(!pool.length){busy=0;return}
 let ts=Array.from({length:1+(Math.random()*3|0)},()=>pick(pool).t),qd=0;
 if(c.multi){const sp=c.sep.split('|');ts=[ts.reduce((a,b,i)=>a+(i?pick(sp):'')+b,'')]}
@@ -360,10 +379,10 @@ setInterval(()=>{if(D.next&&Date.now()>D.next){D.next=0;rep(1)}},5000);
 $('#mn').onclick=()=>op('csP');
 const I=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
 const pp=$('#pp'),pc0=()=>{pp.classList.remove('on');$('#pl').classList.remove('on')};
-pp.innerHTML='<div class=pg4>'+[['a','相册','<rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="M5 17l5-4 4 3 3-2 3 2"/>'],['e','表情包','<circle cx="12" cy="12" r="8"/><path d="M9 10.2v.6M15 10.2v.6M8.8 14c1 1.5 2.3 2.2 3.2 2.2s2.2-.7 3.2-2.2"/>'],['j','抉择','<path d="M12 4v6M12 10l-6 4v6M12 10l6 4v6"/>'],['c','字卡库',ICO.cards],['s','设置',ICO.set]].map(([k,n,d])=>`<button class=pi data-k=${k}><i>${I(d)}</i>${n}</button>`).join('')+'</div>';
+pp.innerHTML='<div class=pg4>'+[['a','相册','<rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="M5 17l5-4 4 3 3-2 3 2"/>'],['e','表情包','<circle cx="12" cy="12" r="8"/><path d="M9 10.2v.6M15 10.2v.6M8.8 14c1 1.5 2.3 2.2 3.2 2.2s2.2-.7 3.2-2.2"/>'],['j','抉择','<path d="M12 4v6M12 10l-6 4v6M12 10l6 4v6"/>'],['t','拍一拍','<path d="M9 11V6.500a1.500 1.500 0 0 1 3 0V10m0-1.500a1.500 1.500 0 0 1 3 0V11m0-1a1.500 1.500 0 0 1 3 0v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-2-3a1.500 1.500 0 0 1 2.400-1.800L9 15"/>'],['p','通话','<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'],['c','字卡库',ICO.cards],['s','设置',ICO.set]].map(([k,n,d])=>`<button class=pi data-k=${k}><i>${I(d)}</i>${n}</button>`).join('')+'</div>';
 $('#pl').onclick=()=>{pp.classList.toggle('on');$('#pl').classList.toggle('on')};
 ta.addEventListener('focus',pc0);
-pp.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;pc0();const k=b.dataset.k;k=='a'?pickF('image/*',1,async fs=>{for(const f of fs)D.msgs.push(takeQ({me:1,img:await rd(f,900),ts:Date.now()}));save();rc();play();rep()}):k=='e'?stkSend():k=='j'?poll():op(k=='c'?'cardP':'setP')};
+pp.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;pc0();const k=b.dataset.k;k=='a'?pickF('image/*',1,async fs=>{for(const f of fs)D.msgs.push(takeQ({me:1,img:await rd(f,900),ts:Date.now()}));save();rc();play();rep()}):k=='e'?stkSend():k=='j'?poll():k=='t'?patSheet():k=='p'?callOut():op(k=='c'?'cardP':'setP')};
 const pcd=(ka,kn)=>{const c=D.cfg,d=E('div','pc',`<div class=pa>${avh({n:c[kn],a:c[ka]})}</div>`);d.firstChild.onclick=()=>pickF('image/*',0,async([f])=>f&&(set(ka,await rd(f,240)),csr()));const i=E('input');i.type='text';i.value=c[kn];i.onchange=()=>set(kn,i.value);d.append(i);return d};
 function csr(){const B=$('#csB');B.innerHTML='';const P=E('div','pcs');P.append(pcd('ma','mn'),pcd('ha','hn'));B.append(P);
 const g=(t,L)=>{B.append(E('h3','',t));const G=E('div','grp');L.forEach(([k,l,ty,o])=>G.append(mk(k,l,ty,o,csr)));B.append(G)};
@@ -413,6 +432,41 @@ const mj=()=>{const c=D.cfg,pl=cpool(),a=Math.max(1,+c.momCmin||1),b=Math.max(a,
 function herPost(){const pl=cpool(),c=D.cfg;if(!pl.length)return;const p={id:D.id++,me:0,t:mj(),imgs:[],sts:D.sticks.length&&Math.random()<.3?[pick(D.sticks)]:[],ts:Date.now(),cm:[]};D.moms.push(p);save();if($('#momP').classList.contains('on'))rm();notif('发了一条动态','momP')}
 function momTick(){const c=D.cfg,now=Date.now();if(!(c.momMax>0)){D.mnext=0;return}const nx=()=>now+rnd(c.momMin,c.momMax)*36e5;if(!D.mnext){D.mnext=nx();save()}else if(now>=D.mnext){herPost();D.mnext=nx();save()}}
 setInterval(momTick,30000);
+/* 拍一拍 */
+const pats=()=>D.pats=D.pats||{me:['拍了拍','戳了戳','亲了亲','抱了抱'],her:['拍了拍','戳了戳','蹭了蹭','抱了抱']};
+const sysMsg=(t,pat)=>{D.msgs.push({sys:1,pat:pat?1:0,t,ts:Date.now()});save();rc()};
+const patTxt=(me,v)=>me?nm0(1).n+v+nm0(0).n:nm0(0).n+v+nm0(1).n;
+function herPat(){const L=pats().her;if(!L.length)return;const t=patTxt(0,pick(L));sysMsg(t,1);play();notif(t)}
+function patSheet(){let mode=0;sh(`<div class=seg id=pseg><i></i><button data-t=0 class=on>我拍她</button><button data-t=1>她拍我</button></div><div class=pchips id=pch></div><small class=lnil id=phn></small><div class=btns style="flex-wrap:nowrap;margin:0"><input id=pin placeholder="添加内容，例如 亲了亲" maxlength=20><button class="btn k" id=pad>添加</button></div>`,(o,x)=>{
+const L=()=>pats()[mode?'her':'me'],rn=()=>{$('#pch').innerHTML=L().map((v,i)=>`<span><b data-s=${i}>${esc(v)}</b><i data-x=${i}>×</i></span>`).join('');$('#phn').textContent=mode?'对方拍我时会从这里随机选':'点一下就拍过去'};rn();
+$('#pseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=+b.dataset.t;$('#pseg').classList.toggle('m',!!mode);$('#pseg').querySelectorAll('button').forEach(v=>v.classList.toggle('on',v==b));rn()};
+$('#pch').onclick=e=>{const d=e.target.dataset;if(d.x!=null){L().splice(+d.x,1);save();rn()}else if(d.s!=null&&!mode){x();sysMsg(patTxt(1,L()[+d.s]),1);if(Math.random()*100<D.cfg.patB&&pats().her.length)setTimeout(herPat,rnd(1.5,4)*1000)}};
+$('#pad').onclick=()=>{const v=$('#pin').value.trim();if(!v)return;L().push(v);$('#pin').value='';save();rn()}})}
+/* 通话 */
+let call=null;const CE=E('div'),CP=E('div');CE.id='call';CP.id='cpill';document.body.append(CE,CP);
+const PH='<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',mmss=n=>String(n/60|0).padStart(2,0)+':'+String(n%60|0).padStart(2,0),csec=()=>call&&call.t0?Math.floor((Date.now()-call.t0)/1000):0;
+function cl(){if(!call)return;const h=$('#clh'),m=$('#cme');if(h)h.innerHTML=call.her.slice(-3).map((t,i,a)=>`<div style="opacity:${.4+.6*(i+1)/a.length}">${esc(t)}</div>`).join('');if(m)m.innerHTML=call.me.slice(-2).map(esc).join('<br>')}
+function cr(){CE.style.display=call&&!call.min?'flex':'none';CP.style.display=call&&call.min?'flex':'none';if(!call){CE.innerHTML=CP.innerHTML='';return}
+const c=D.cfg,o=nm0(0),st=call.st;CE.style.setProperty('--cb',c.cbg?`url(${c.cbg})`:'none');
+CP.innerHTML=`<div class=av>${avh(o)}</div><b>${esc(o.n)}</b><span id=cpt>${st=='on'?mmss(csec()):'呼叫中'}</span>`;
+CE.innerHTML=`<div class=cbg></div><div class=ctop><button data-c=min><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><button data-c=bg><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="M5 17l5-4 4 3 3-2 3 2"/></svg></button></div><div class=cmid><div class=cav>${avh(o)}</div><h2>${esc(o.n)}</h2><p id=cst>${st=='on'?mmss(csec()):st=='in'?'语音来电':st=='x'?call.msg:'呼叫中…'}</p><div class=cl id=clh></div></div><div class=cbt>${st=='on'?`<div class=cme id=cme></div><div class=cin><input id=cinp placeholder="说点什么" enterkeyhint=send><button data-c=snd><svg viewBox="0 0 24 24"><path d="M4 12l16-7-6 16-3-7z"/></svg></button></div>`:''}<div class=cbs>${st=='in'?`<button class="cb2 g" data-c=no>${PH}</button><button class="cb2 w" data-c=yes>${PH}</button>`:`<button class="cb2 w" data-c=end>${PH}</button>`}</div></div>`;cl()}
+function fin(t){if(!call)return;call.tm.forEach(clearTimeout);clearTimeout(call.sayT);clearInterval(call.iv);clearInterval(call.rg);if(t)sysMsg(t);call=null;cr()}
+function say(d){if(!call||call.st!='on')return;clearTimeout(call.sayT);const c=D.cfg;call.sayT=setTimeout(()=>{if(!call||call.st!='on'||!cpool().length)return;call.her.push(join(Math.ceil(rnd(1,3))));cl();play();say()},(d||rnd(c.cdmin,c.cdmax))*1000)}
+function connect(){call.tm.forEach(clearTimeout);call.tm=[];clearInterval(call.rg);call.st='on';call.t0=Date.now();call.iv=setInterval(()=>{const t=mmss(csec());$('#cst')&&($('#cst').textContent=t);$('#cpt')&&($('#cpt').textContent=t)},1000);cr();play();say(rnd(1.5,4))}
+function callOut(){if(call)return;call={st:'out',her:[],me:[],tm:[]};cr();call.tm.push(setTimeout(()=>{if(!call||call.st!='out')return;if(Math.random()*100<D.cfg.callAcc)connect();else{call.st='x';call.msg=pick(['对方已拒绝','对方暂时无法接听']);cr();call.tm.push(setTimeout(()=>fin('语音通话 · 对方未接听'),1600))}},rnd(2,6)*1000))}
+function callIn(){if(call)return;call={st:'in',her:[],me:[],tm:[]};cr();play();call.rg=setInterval(()=>{play();navigator.vibrate&&navigator.vibrate([250,150,250])},2200);if(document.hidden)notif('语音通话来电');call.tm.push(setTimeout(()=>fin('未接来电'),30000))}
+CE.onclick=e=>{const b=e.target.closest('[data-c]');if(!b||!call)return;const k=b.dataset.c;
+if(k=='min'){call.min=1;cr()}else if(k=='bg')pickF('image/*',0,async([f])=>{if(f){D.cfg.cbg=await rd(f,1200);save();cr()}});
+else if(k=='end')fin(call.st=='on'?'语音通话 '+mmss(csec()):call.st=='out'?'已取消语音通话':'');else if(k=='no')fin('已拒绝语音通话');else if(k=='yes')connect();
+else if(k=='snd'){const i=$('#cinp'),v=i.value.trim();if(!v)return;call.me.push(v);i.value='';cl();say(rnd(2,5));i.focus()}};
+CE.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='cinp'){e.preventDefault();CE.querySelector('[data-c=snd]').click()}});
+{let dx,dy,mv;CP.addEventListener('pointerdown',e=>{const r=CP.getBoundingClientRect();dx=e.clientX-r.left;dy=e.clientY-r.top;mv=0;CP.setPointerCapture(e.pointerId)});
+CP.addEventListener('pointermove',e=>{if(dx==null)return;const x=e.clientX-dx,y=e.clientY-dy;if(Math.hypot(x-CP.offsetLeft,y-CP.offsetTop)>4)mv=1;if(mv){CP.style.left=Math.max(4,Math.min(innerWidth-CP.offsetWidth-4,x))+'px';CP.style.top=Math.max(4,Math.min(innerHeight-CP.offsetHeight-4,y))+'px'}});
+CP.addEventListener('pointerup',()=>{dx=null;if(!mv&&call){call.min=0;cr()}})}
+$('#cph').onclick=callOut;
+function callTick(){const c=D.cfg,now=Date.now();if(!(c.callInMax>0)){D.cnext=0;return}const nx=()=>now+rnd(Math.min(c.callInMin,c.callInMax),c.callInMax)*36e5;
+if(!D.cnext){D.cnext=nx();save()}else if(now>=D.cnext){const late=now-D.cnext>3e5;if(Math.random()*100<c.callInP){late?(sysMsg('未接来电'),notif('未接来电')):callIn()}D.cnext=nx();save()}}
+setInterval(callTick,5000);
 /* 传信 */
 let mt=0;
 const mfix=()=>{D.mail=D.mail||[];D.lq=D.lq||[]};
@@ -466,6 +520,7 @@ save();rcd()};
 const SC=[['外观'],['theme','主题','sel',[['auto','跟随系统'],['light','日间'],['dark','夜间']]],['fs','字体大小','num'],['font','系统字体（名称或url）','txt'],['css','自定义CSS','area'],['bcss','气泡CSS','area'],['bg','聊天背景','img'],
 ['sn','显示名称','sw'],['sa','显示头像','sw'],['st','显示时间戳','sw'],['sr','显示已读','sw'],['rt','已读文字','txt'],['typ','输入中文案','txt'],['hn','对方名称','txt'],['ha','对方头像','img'],['mn','我的名称','txt'],['ma','我的头像','img'],['since','在一起日期','date'],
 ['回复'],['dmin','最短延迟（秒）','num'],['dmax','最长延迟（秒）','num'],['amin','主动消息最短（分）','num'],['amax','主动消息最长（分，0关闭）','num'],['nr','已读不回','sw'],['nrp','不回概率 %','num'],['quoteP','引用回复概率 %','num'],['stkP','发表情包概率 %','num'],['multi','连句','sw'],['sep','连句分隔符（| 隔开）','txt'],['keep','后台保活（静音音频）','sw'],['notify','信息弹窗','sw'],['test','测试发一条信息','test'],['pdmin','抉择最短回复（秒）','num'],['pdmax','抉择最长回复（秒）','num'],['momMin','动态最短间隔（小时）','num'],['momMax','动态最长间隔（小时，0关闭）','num'],['momCmin','动态最少拼几张字卡','num'],['momCmax','动态最多拼几张字卡','num'],['momCp','动态拼接概率 %','num'],['lkP','对方给我的动态点赞概率 %','num'],['statusOn','对方状态字卡','sw'],['statusHours','状态更换间隔（小时）','num'],['statusProb','到点换状态概率 %','num'],
+['拍一拍'],['patP','对方拍我的概率 %（每次对方回复时）','num'],['patB','我拍后对方回拍概率 %','num'],['通话'],['callAcc','我拨出后对方接听概率 %','num'],['callInMin','对方来电最短间隔（小时）','num'],['callInMax','最长间隔（小时，0关闭）','num'],['callInP','到点来电概率 %','num'],['cdmin','通话中对方最短发言间隔（秒）','num'],['cdmax','最长发言间隔（秒）','num'],['cbg','通话背景','img'],
 ['传信'],['lMin','主动写信最短间隔（小时）','num'],['lMax','最长间隔（小时，0关闭）','num'],['lP','写信概率 %','num'],['lnMin','每次最少几封','num'],['lnMax','每次最多几封','num'],['lrP','回信概率 %','num'],['ldMin','回信最短等待（分钟）','num'],['ldMax','回信最长等待（分钟）','num'],['lcMin','每封最少几张字卡','num'],['lcMax','每封最多几张字卡','num'],
 ['音效与群聊'],['snd','发送音效','sw'],['sndrnd','随机播放音效列表','sw'],['sounds','自定义音效','files'],['group','群聊','sw']];
 function mk(k,l,t,o,rf){const c=D.cfg,r=E('div','row','<span>'+l+'</span>');let i;
@@ -490,7 +545,7 @@ async function testMsg(b){const c=D.cfg;if(!c.notify||!c.keep){alert('先打开�
 keep();if(!window.Notification){alert('这里不支持系统通知，只能看到页面内弹窗。iPhone 请从主屏幕图标打开')}else{if(Notification.permission=='default')await Notification.requestPermission();if(Notification.permission!='granted')alert('通知权限没开，锁屏后收不到，只能看到页面内弹窗')}
 b.disabled=true;const end=Date.now()+10000,iv=setInterval(()=>{const left=Math.ceil((end-Date.now())/1000);if(left>0){b.textContent=left+' 秒后发送';return}clearInterval(iv);b.disabled=false;b.textContent='10 秒后发送';
 const t=(cpool().length?pick(cpool()).t:'测试消息');D.msgs.push({me:0,t,ts:Date.now()});save();rc();play();notif(t)},500)}
-async function set(k,v){D.cfg[k]=v;if(k=='keep')keep();if(k=='notify'&&v&&window.Notification&&Notification.permission=='default')await Notification.requestPermission();if(k=='amax'||k=='amin')sched();if(k=='lMin'||k=='lMax')D.lnext=0;save();ap();rh();rc();wg()}
+async function set(k,v){D.cfg[k]=v;if(k=='keep')keep();if(k=='notify'&&v&&window.Notification&&Notification.permission=='default')await Notification.requestPermission();if(k=='amax'||k=='amin')sched();if(k=='lMin'||k=='lMax')D.lnext=0;if(k=='callInMin'||k=='callInMax')D.cnext=0;save();ap();rh();rc();wg()}
 /* 位置 */
 const lpl=id=>D.loc.ps.find(p=>p.id==id),lz=v=>String(v).padStart(2,0);
 const lfmt=ts=>{const d=new Date(ts),n=new Date(),t=lz(d.getHours())+':'+lz(d.getMinutes()),dd=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return dd<=0?t:dd==1?'昨天 '+t:(d.getMonth()+1)+'/'+d.getDate()+' '+t};
@@ -537,6 +592,6 @@ document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault
 {const vm=document.querySelector('meta[name=viewport]'),VC=vm.content,lz=()=>{vm.content=VC+',a=1';setTimeout(()=>{vm.content=VC;scrollTo(0,0)},60)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)lz()});addEventListener('pageshow',lz)}
 /* 启动 */
-(async()=>{try{const s=await load();if(s)D=Object.assign(D,JSON.parse(s))}catch(e){}fix();if(!D.cfg.since){D.cfg.since=new Date().toLocaleDateString('sv');save()}ap();rh();wg();statusTick();momTick();locTick();mailTick();if(D.cfg.amax>0&&!D.next)sched();
+(async()=>{try{const s=await load();if(s)D=Object.assign(D,JSON.parse(s))}catch(e){}fix();if(!D.cfg.since){D.cfg.since=new Date().toLocaleDateString('sv');save()}ap();rh();wg();statusTick();momTick();locTick();mailTick();callTick();if(D.cfg.amax>0&&!D.next)sched();
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});{const d=D.cfg.since&&Math.floor((Date.now()-new Date(D.cfg.since))/864e5)+1;if(d)$('#spd').textContent='DAY '+d}setTimeout(()=>$('#sp').classList.add('go'),4000)})();
 </script></body></html>
